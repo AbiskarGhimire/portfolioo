@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Your Name — Portfolio</title>
+  <meta name="description" content="Personal portfolio of Your Name — developer, designer, creator.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Root / Theme ---------- */
+    :root{
+      --bg:#0b1020;
+      --card:#0f1724;
+      --muted:#94a3b8;
+      --accent:#7c3aed; /* purple */
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --radius:14px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg) 0%, #071026 100%);color:#e6eef8}
+    a{color:inherit;text-decoration:none}
+
+    /* ---------- Layout ---------- */
+    .container{max-width:1100px;margin:40px auto;padding:28px}
+    header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo .mark{width:44px;height:44px;background:linear-gradient(135deg,var(--accent),#4f46e5);border-radius:10px;display:grid;place-items:center;font-weight:800}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{padding:8px 12px;border-radius:10px;font-weight:600;color:var(--muted)}
+    nav a:hover{color:#fff;background:var(--glass)}
+
+    /* ---------- Hero ---------- */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:32px;margin-top:28px;align-items:center}
+    .card{background:linear-gradient(180deg,var(--card),rgba(16,24,40,0.7));border-radius:var(--radius);padding:28px;backdrop-filter: blur(6px);box-shadow: 0 6px 30px rgba(2,6,23,0.6)}
+    .intro h1{margin:0;font-size:clamp(28px,5vw,40px);line-height:1.02}
+    .intro p{color:var(--muted);margin-top:12px}
+    .cta{margin-top:18px;display:flex;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:12px;font-weight:700;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#4f46e5);color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+    /* avatar */
+    .profile{display:grid;place-items:center}
+    .avatar{width:320px;height:320px;border-radius:18px;overflow:hidden;box-shadow:0 10px 40px rgba(2,6,23,0.8);border:1px solid rgba(255,255,255,0.03)}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* ---------- Sections ---------- */
+    section{margin-top:28px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .projects .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .project{padding:16px;background:var(--glass);border-radius:12px;border:1px solid var(--glass-2)}
+    .project h4{margin:0 0 8px 0}
+    .tags{display:flex;gap:8px;flex-wrap:wrap}
+    .tag{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:999px;font-size:13px;color:var(--muted)}
+
+    /* skills */
+    .skill{display:flex;justify-content:space-between;align-items:center;padding:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:10px}
+    .bar{height:8px;background:rgba(255,255,255,0.04);border-radius:99px;overflow:hidden;margin-top:8px}
+    .bar > i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),#4f46e5)}
+
+    /* contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+    textarea{min-height:140px;resize:vertical}
+    .socials{display:flex;gap:10px;margin-top:8px}
+
+    /* footer */
+    footer{margin-top:40px;text-align:center;color:var(--muted);font-size:14px;padding:20px}
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .profile{order:-1}
+      .container{padding:18px}
+      .grid-3{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      .projects .grid{grid-template-columns:1fr}
+    }
+
+    /* small animations */
+    .fade-in{opacity:0;transform:translateY(8px);animation:fadeIn .6s forwards}
+    @keyframes fadeIn{to{opacity:1;transform:none}}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <div class="mark">YN</div>
+        <div>
+          <div style="font-weight:700">Your Name</div>
+          <div style="font-size:13px;color:var(--muted)">Developer • Designer • Creator</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <a href="#" class="btn btn-ghost">Resume</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <div class="card intro fade-in">
+        <h1>Hi — I’m <span style="background:linear-gradient(90deg,var(--accent),#4f46e5);-webkit-background-clip:text;background-clip:text;color:transparent;">Your Name</span><br><span style="font-weight:500;color:var(--muted);font-size:16px">I build modern web apps and delightful user experiences.</span></h1>
+        <p>I’m a full-stack developer focusing on front-end interfaces, clean interactions, and performant web apps. I enjoy turning ideas into polished products.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#contact">Get in touch</a>
+          <a class="btn btn-ghost" href="#projects">See my work</a>
+        </div>
+
+        <div style="margin-top:18px;color:var(--muted);font-size:14px">
+          <strong>Location:</strong> Kathmandu, Nepal &nbsp; • &nbsp; <strong>Email:</strong> youremail@example.com
+        </div>
+
+      </div>
+
+      <aside class="profile fade-in card">
+        <div class="avatar">
+          <!-- Replace with your photo -->
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Your photo">
+        </div>
+      </aside>
+    </main>
+
+    <section id="about" class="card fade-in">
+      <h3>About me</h3>
+      <p style="color:var(--muted)">I’m a developer currently studying/working on [your current role]. I build web applications using modern tools and focus on usability and performance. Outside of coding, I like photography, design, and learning new technologies.</p>
+    </section>
+
+    <section id="projects" class="projects">
+      <h3 style="margin-bottom:12px">Selected projects</h3>
+      <div class="grid card">
+        <article class="project">
+          <h4>Project One</h4>
+          <p class="muted" style="color:var(--muted)">A short description of the project — tech used, your role, and an outcome/metric.</p>
+          <div style="margin-top:10px" class="tags">
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">UI</span>
+          </div>
+          <div style="margin-top:10px"><a href="#" class="btn btn-ghost">View demo</a></div>
+        </article>
+
+        <article class="project">
+          <h4>Project Two</h4>
+          <p style="color:var(--muted)">Short description — what it does and why it matters.</p>
+          <div style="margin-top:10px" class="tags">
+            <span class="tag">Vanilla JS</span>
+            <span class="tag">CSS</span>
+          </div>
+          <div style="margin-top:10px"><a href="#" class="btn btn-ghost">Source</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="card fade-in">
+      <h3>Skills</h3>
+      <div style="display:grid;gap:10px;margin-top:12px">
+        <div class="skill">
+          <div>
+            <strong>HTML & CSS</strong>
+            <div style="color:var(--muted);font-size:13px">semantic markup, responsive layout</div>
+          </div>
+          <div style="width:40%">
+            <div class="bar"><i style="width:92%"></i></div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div>
+            <strong>JavaScript</strong>
+            <div style="color:var(--muted);font-size:13px">ES6+, DOM, async</div>
+          </div>
+          <div style="width:40%">
+            <div class="bar"><i style="width:86%"></i></div>
+          </div>
+        </div>
+
+        <div class="skill">
+          <div>
+            <strong>React</strong>
+            <div style="color:var(--muted);font-size:13px">components, hooks, routing</div>
+          </div>
+          <div style="width:40%">
+            <div class="bar"><i style="width:78%"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="card fade-in">
+      <h3>Contact</h3>
+      <div class="contact-grid">
+        <form onsubmit="return sendEmail(event)" style="padding-right:6px">
+          <label for="name">Name</label>
+          <input id="name" required placeholder="Your name">
+
+          <label for="email" style="margin-top:10px">Email</label>
+          <input id="email" type="email" required placeholder="you@domain.com">
+
+          <label for="message" style="margin-top:10px">Message</label>
+          <textarea id="message" required placeholder="Say hi — tell me about your project"></textarea>
+
+          <div style="margin-top:12px">
+            <button type="submit" class="btn btn-primary">Send message</button>
+            <a class="btn btn-ghost" href="mailto:youremail@example.com">Email me</a>
+          </div>
+        </form>
+
+        <aside style="padding-left:6px">
+          <div style="background:var(--glass);padding:16px;border-radius:12px;border:1px solid var(--glass-2)">
+            <h4>Get in touch</h4>
+            <p style="color:var(--muted)">Prefer email? youremail@example.com<br>Based in Kathmandu, Nepal</p>
+            <div class="socials">
+              <a href="#" aria-label="twitter">Twitter</a>
+              <a href="#" aria-label="github">GitHub</a>
+              <a href="#" aria-label="linkedin">LinkedIn</a>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;padding:14px;border-radius:12px;background:var(--glass);border:1px solid var(--glass-2)">
+            <strong>Quick info</strong>
+            <ul style="color:var(--muted);margin-top:8px">
+              <li>Open to internships & freelance</li>
+              <li>Available: Immediately</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      <div>Made with ❤️ • © <span id="year"></span> Your Name</div>
+    </footer>
+  </div>
+
+  <script>
+    // small helpers
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function sendEmail(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      // Simple mailto fallback. For production, connect a server or use Formspree / Netlify Forms.
+      const subject = encodeURIComponent('Portfolio contact from ' + name);
+      const body = encodeURIComponent('Name: '+name+'\nEmail: '+email+'\n\n'+message);
+      window.location.href = `mailto:youremail@example.com?subject=${subject}&body=${body}`;
+      return false;
+    }
+  </script>
+</body>
+</html>
